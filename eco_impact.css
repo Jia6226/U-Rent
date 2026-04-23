@@ -1,0 +1,68 @@
+:root{--green:#2db04a;--dark:#333;--muted:#f4f4f4}
+        body{font-family: Arial, Helvetica, sans-serif;margin:0;background:var(--muted);color:var(--dark)}
+        /* Top banner */
+        
+        .site-title{font-weight:700}
+
+        .container-banner {
+            width: 100%;
+            margin: 0px 0px 0px 0px;
+            overflow: hidden;
+            padding: 20px;
+            background: #003c1eff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .container-banner h1, .container-banner h2{
+            text-align: center;
+            color: #ffffffff;
+        }
+        .container-banner p {
+            text-align: center;
+            color: #ffffffff;
+            line-height: 1.6;
+        }
+
+        /* Category grid: 3 per row on desktop */
+        .categories{max-width:1100px;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .cat-card{background:#fff;padding:14px;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,0.04);display:flex;gap:12px;align-items:center}
+        .cat-thumb{width:72px;height:72px;background:#eee;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px}
+        .cat-info h3{margin:0 0 6px;font-size:16px}
+        .cat-info p{margin:0;color:#777;font-size:13px}
+        .view-more{display:block;width:160px;margin:18px auto;padding:10px 14px;background:#5fe177;color:#fff;text-align:center;border-radius:3px;text-decoration:none}
+        /* collapsed state: show only first 3 cards */
+        .categories.collapsed .cat-card{display:none}
+        .categories.collapsed .cat-card:nth-child(-n+3){display:flex}
+
+        /* Estimator */
+        .estimator{max-width:1100px;margin:26px auto;display:flex;flex-direction:column;gap:18px }
+        .estimator h2{margin:0 0 6px}
+        .chart{background:#fff;padding:18px;border-radius:4px;min-height:200px;display:flex;justify-content:center;align-items:center}
+        /* chart wrapper to control responsive sizing */
+        .chart .chart-wrap{width:650px;max-width:95%;height:220px}
+        .chart canvas.co2-canvas{width:100%;height:100%;display:block}
+        .chart .bars{display:flex;align-items:end;gap:8px;height:120px}
+        .bar{width:18px;background:#9aa1a6;border-radius:3px}
+        .summary-cards{display:flex;gap:12px}
+        .summary{flex:1;background:#fff;padding:12px;border-radius:4px;text-align:center}
+        .summary .num{font-size:28px;font-weight:700}
+
+       
+    
+        /* Mobile specific adjustments (small phones) */
+        @media (max-width:600px){
+            .categories{grid-template-columns:1fr;gap:12px;padding:0 12px}
+            .cat-card{padding:10px;gap:10px}
+            .cat-thumb{width:56px;height:56px}
+            .cat-info h3{font-size:15px}
+            .cat-info p{font-size:12px}
+            .view-more{width:92%;padding:10px;margin:14px auto}
+            .summary-cards{flex-direction:column}
+            .summary{padding:10px}
+            .summary .num{font-size:20px}
+            /* chart: keep centered, smaller and full-bleed padding reduced */
+            .estimator{padding:20px;margin:20px auto}
+            
+            .chart{padding:12px}
+            .chart .chart-wrap{width:600px;max-width:95%;height:180px}
+            .chart .h4{font-size:5px;}
+        }

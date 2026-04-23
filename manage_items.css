@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+        body { 
+            margin:0; 
+            padding:0 12px; 
+            box-sizing: border-box; 
+            font-family: "Playfair Display", serif;
+        }
+        
+        header {
+            position: fixed ; 
+            top: 0 ; 
+            left: 0 ; 
+            right: 0 ; 
+            z-index: 9999 ; 
+        }
+        .header-text {
+            text-align: left;
+            font-size: 24px;
+            font-weight: bold; 
+            margin-top: 20px; 
+        }
+        .table {
+            border-collapse: collapse; 
+            width: 100%;
+            margin-top: 20px;
+        }
+        /* Card layout (replaces table only on small screens) */
+        .card-list { 
+            max-width:900px;
+            margin:20px auto; 
+            display: none; 
+        }
+        .card {
+            background:#fff;
+            border:1px solid #ddd; 
+            border-radius:6px; 
+            padding:18px; 
+            margin:12px 0; 
+            box-shadow:0 2px 6px rgba(0,0,0,0.08);
+        }
+        .card-field { 
+            display:flex; 
+            gap:12px; 
+            margin:8px 0; 
+            align-items:center; 
+        }
+        .card-field label { 
+            width:110px; 
+            font-weight:600; 
+            color:#333; 
+        }
+        .card-value { 
+            flex:1; 
+            background:#f7f7f7; 
+            padding:8px 10px; 
+            border-radius:4px; 
+        }
+        .card-actions { 
+            text-align:right; 
+            margin-top:12px; 
+        }
+        .card-btn { 
+            display:inline-block; 
+            padding:8px 14px; 
+            background: #99ee93ff; 
+            color: #000000ff;
+            text-decoration:none; 
+            border-radius:4px; }
+        .card-btn:hover { 
+            background: #00441bff;
+            color: #ffffffff;
+            opacity:0.90; 
+        }
+        
+        .table th, .table td {
+            border: 1px solid #ccc; 
+            padding: 14px 8px; 
+            text-align: center;
+            font-family: "Playfair Display", serif; 
+        }
+        .table th {
+            background: #188308; 
+            color: #ffffff;
+            font-weight: bold;
+        }
+        table.table tbody tr:nth-child(odd) td {
+        background: #daeec9; 
+        }
+        .actions .view-btn {
+            display:inline-block;
+            padding:10px 14px;
+            background: #99ee93ff; 
+            color: #000000ff;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:600;
+            margin-right:6px;
+            border: none;
+        }
+        .actions .view-btn:hover { 
+            background: #00441bff;
+            color: #ffffffff;
+            opacity:0.90; }
+
+
+        /* Controls above the table: show entries, search, filter */
+        .controls {
+            display:flex;
+            gap:12px;
+            align-items:center;
+            justify-content:space-between;
+            margin:16px 0;
+            flex-wrap:wrap;
+        }
+        .controls .left, .controls .center, .controls .right { 
+            display:flex; 
+            align-items:center; 
+            gap:8px; 
+        }
+        .controls label { 
+            font-size:14px; 
+            color:#333; 
+        }
+        #table-search { 
+            width:420px; 
+            max-width:100%; 
+            padding:10px 12px; 
+            border:1px solid #bbb; 
+            border-radius:4px; 
+            background:#efefef; 
+        }
+        #filter-status, #show-entries { 
+            padding:8px 10px; 
+            border-radius:4px; 
+            border:1px solid #bbb; 
+            background:#fff; 
+        }
+
+        /* Tablet*/
+        @media (max-width: 800px) {
+            .table th, .table td { 
+                padding:10px 8px; 
+                font-size:14px; }
+            .centered-text { 
+                font-size:20px; 
+            }
+            .controls { 
+                gap:8px; 
+            }
+            #table-search { 
+                width:100%; 
+            }
+        }
+
+        /* Small screens: hide table, show cards and stack actions */
+        @media (max-width: 600px) {
+            .table { 
+                display: none; 
+            }
+            .card-list { 
+                display: block; 
+            }
+            .table th, .table td { 
+                padding:10px 6px; 
+                font-size:13px; 
+            }
+            .actions .view-btn { 
+                display:block; 
+                width:100%; 
+                box-sizing:border-box; 
+                text-align:center; 
+                background:#001aff; 
+                color:#fff; 
+            }
+        }
+
+        /* Pagination / pager responsive helpers */
+        .pager { 
+            display:flex; 
+            justify-content:space-between; 
+            align-items:center; 
+            gap:12px; 
+            margin-top:12px; 
+        }
+        .pager .pager-left { 
+            flex:1; 
+        }
+        .pager .pager-right { 
+            display:flex; 
+            gap:8px; 
+            align-items:center; 
+            flex-wrap:wrap; 
+        }
+        .pager .pager-right a { 
+            color:#3b3b3b; 
+            text-decoration:none; 
+            padding:6px 8px; 
+            border-radius:4px; 
+        }
+        .pager .pager-right a:hover { 
+            background:#f0f0f0; 
+        }
+
+        @media (max-width: 600px) {
+            .pager { 
+                flex-direction:column; 
+                align-items:flex-start; 
+            }
+            .pager .pager-left { 
+                margin-bottom:6px; 
+                font-size:13px; 
+            }
+            .pager .pager-right { 
+                width:100%; 
+                justify-content:flex-start; 
+            }
+            .pager .pager-right a { 
+                padding:6px 10px; 
+                font-size:13px; 
+            }
+        }
+
